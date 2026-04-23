@@ -1,6 +1,6 @@
-# ---------------------------------------------------------------------------
+﻿# ---------------------------------------------------------------------------
 # Key-Items-Framework
-# SKSE plugin — C++23, CommonLibSSE-NG
+# SKSE plugin â€” C++23, CommonLibSSE-NG
 #
 # Standalone:
 #   cmake -B build -G "Visual Studio 17 2022" -A x64
@@ -12,9 +12,9 @@
 #   (SHARED_INCLUDE_DIR is set by the workspace root)
 #
 # Dependencies:
-#   CommonLibSSE-NG — set COMMONLIB_SSE_FOLDER env var, or place a clone at
+#   CommonLibSSE-NG â€” set COMMONLIB_SSE_FOLDER env var, or place a clone at
 #                     external/CommonLibSSE
-#   vcpkg           — VCPKG_ROOT env var, or pass -DCMAKE_TOOLCHAIN_FILE
+#   vcpkg           â€” VCPKG_ROOT env var, or pass -DCMAKE_TOOLCHAIN_FILE
 # ---------------------------------------------------------------------------
 
 cmake_minimum_required(VERSION 3.21)
@@ -57,8 +57,10 @@ else()
     endif()
 endif()
 
+if(NOT TARGET CommonLibSSE)
 add_subdirectory("${COMMONLIB_PATH}"
     "${CMAKE_CURRENT_BINARY_DIR}/_deps/clib-build" EXCLUDE_FROM_ALL)
+endif()
 include("${CMAKE_CURRENT_SOURCE_DIR}/cmake/CommonLibSSE.cmake")
 
 # ---------------------------------------------------------------------------
